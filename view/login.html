@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filemoon Project</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+  </head>
+  <body>
+    <div class="bg-gray-200 min-h-screen flex justify-center items-center">
+      <div
+        class="bg-white w-4/12 p-8 rounded-xl flex items-center flex-col gap-5 animate__animated animate__pulse"
+      >
+        <div class="flex gap-3">
+          <i class="ri-contrast-2-line text-4xl text-purple-700"></i>
+          <h1 class="text-3xl font-medium text-gray-900">Filemoon</h1>
+        </div>
+
+        <form
+          action=""
+          class="w-full flex flex-col gap-5"
+          onsubmit="login(event)"
+        >
+          <div class="space-y-2">
+            <label for="" class="text-[15px] block">Email</label>
+            <input
+              type="email"
+              class="px-3 py-2 rounded w-full border border-gray-300"
+              placeholder="Email"
+              name="email"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="" class="text-[15px] block">Password</label>
+            <input
+              name="password"
+              type="password"
+              class="px-3 py-2 rounded w-full border border-gray-300"
+              placeholder="*********"
+            />
+          </div>
+          <button
+            class="w-full px-3 py-2 rounded bg-purple-500 cursor-pointer hover:bg-purple-700 text-white font-bold"
+          >
+            Login
+          </button>
+
+          <div class="w-full flex justify-center">
+            <p class="text-sm text-gray-700">
+              Don't have an account ?
+              <a
+                href="./signup.html"
+                class="text-purple-700 font-semibold cursor-pointer"
+                >Singup</a
+              >
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+     <script src="./script/env.js"></script> 
+    <script src="./script/session.js"></script>
+    <script src="./script/login.js"></script>
+  </body>
+</html>

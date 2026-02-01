@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filemoon Project</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <style>
+    .active {
+      background-color: rgb(243 244 246); /* gray-100 */
+      color: black;
+    }
+    .active i,
+    .active h1 {
+      color: black;
+    }
+    .menu-item i,
+    .menu-item h1 {
+      color: rgb(75 85 99); /* text-gray-600 */
+    }
+  </style>
+  <body>
+    <div class="h-screen bg-gray-200">
+      <aside
+        id="sidenav"
+        class="bg-white fixed top-0 left-0 h-full overflow-hidden"
+        style="width: 280px; transition: 0.3s"
+      >
+        <!-- show images and user detail here -->
+        <div
+          class="w-full h-[100px]"
+          style="
+            background-image: url('https://www.codingott.com/_next/image?url=%2Fimages%2Fobject-2.jpg&w=640&q=75');
+            background-size: cover;
+            background-position: center;
+          "
+        ></div>
+        <div class="flex items-center gap-5">
+          <div
+            class="w-[80px] h-[80px] bg-red-500 rounded-full"
+            style="
+              background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkt4rJywyGliiiO-Osjocei0gqEfWV7AgQ0g&s');
+              background-size: cover;
+              background-position: center;
+            "
+          ></div>
+          <div>
+            <h1 class="text-semibold text-xl" id="fullname">UserName</h1>
+            <p class="text-sm font-medium text-gray-500" id="email">Email</p>
+          </div>
+        </div>
+
+        <!-- Sidenav content  -->
+
+        <div class="px-4 mt-10 space-y-4" id="sidebarMenu">
+          <div>
+            <p class="text-sm font-regular text-gray-500">General</p>
+          </div>
+
+          <a href="dashboard" class="block">
+            <div
+              class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+            >
+              <i class="ri-dashboard-3-line text-lg"></i>
+              <h1 class="font-medium">Dashboard</h1>
+            </div>
+          </a>
+
+          <a href="file" class="block">
+            <div
+              class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+            >
+              <i class="ri-dashboard-3-line text-lg"></i>
+              <h1 class="font-medium">My Files</h1>
+            </div>
+          </a>
+
+          <a href="history" class="block">
+            <div
+              class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+            >
+              <i class="ri-dashboard-3-line text-lg"></i>
+              <h1 class="font-medium">History</h1>
+            </div>
+          </a>
+
+          <button
+            onclick="logout()"
+            class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+          >
+            <i class="ri-dashboard-3-line text-lg"></i>
+            <h1 class="font-medium">Logout</h1>
+          </button>
+        </div>
+      </aside>
+      <section id="nav" style="margin-left: 280px; transition: 0.3s">
+        <!-- nav bar code here -->
+        <nav
+          class="px-3 py-5 flex items-center justify-between bg-white shadow-lg"
+        >
+          <div class="flex gap-3">
+            <i class="ri-contrast-2-line text-2xl text-purple-700"></i>
+            <h1 class="text-xl font-medium text-gray-900">Filemoon</h1>
+          </div>
+          <div class="flex items-center gap-5">
+            <div
+              onclick="logout()"
+              class="px-3 py-2 bg-gray-50 hover:border rounded-lg cursor-pointer hover:border-gray-300 hover:bg-gray-100"
+            >
+              <i class="ri-logout-circle-r-line"></i>
+            </div>
+            <div
+              onclick="toggleSlider()"
+              class="px-3 py-2 bg-gray-50 hover:border rounded-lg cursor-pointer hover:border-gray-300 hover:bg-gray-100"
+            >
+              <i class="ri-menu-2-line"></i>
+            </div>
+          </div>
+        </nav>
+
+        <!-- hole my files content here -->
+        <div class="p-6 bg-gray-50 min-h-screen">
+          <!-- Header with Add Button -->
+          <div class="flex justify-between items-center mb-4">
+            <h1 class="text-2xl font-bold text-gray-700">My Files</h1>
+            <button
+              onclick="toggleDrawer()"
+              class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow"
+            >
+              <i class="ri-add-line text-lg"></i>
+              Add File
+            </button>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto bg-white rounded-lg shadow">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-gray-100 text-gray-900">
+                <tr>
+                  <th class="p-4 font-medium">File Name</th>
+                  <th class="p-4 font-medium">Type</th>
+                  <th class="p-4 font-medium">Size</th>
+                  <th class="p-4 font-medium">Created</th>
+                  <th class="p-4 font-medium">Action</th>
+                </tr>
+              </thead>
+              <tbody class="text-gray-700" id="files-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <div
+        class="w-4/12 bg-white h-screen shadow fixed top-0 right-0 p-7"
+        style="right: -33.33%; transition: 0.3s"
+        id="drawer"
+      >
+        <div class="flex items-center justify-between">
+          <h1 class="text-lg font-medium">Adding a new file</h1>
+          <button onclick="closeDrawer()">
+            <i
+              class="text-xl cursor-pointer ri-close-circle-fill hover:text-purple-600"
+            ></i>
+          </button>
+        </div>
+
+        <div class="h-px bg-gray-100 mt-3"></div>
+
+        <form
+          action=""
+          class="w-full flex mt-4 flex-col gap-5"
+          onsubmit="uploadFile(event)"
+        >
+          <div class="space-y-2">
+            <label for="" class="text-[15px] block">Filename</label>
+            <input
+              type="text"
+              class="px-3 py-2 rounded w-full border border-gray-300"
+              placeholder="Enter File Name"
+              name="filename"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="" class="text-[15px] block">Choose a file</label>
+            <input
+              type="file"
+              class="px-3 py-2 rounded w-full border border-gray-300"
+              name="file"
+            />
+          </div>
+
+          <button
+            id="upload-btn"
+            class="w-fit px-5 py-2 rounded bg-purple-500 cursor-pointer hover:bg-purple-700 text-white font-semibold text-sm"
+          >
+            Upload Now
+          </button>
+        </form>
+
+        <!-- Progress Bar -->
+        <div class="mt-6">
+          <button class="text-sm font-medium mb-2 text-gray-600">
+            Upload Progress
+          </button>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              id="progress-bar"
+              class="bg-purple-500 h-2 rounded-full transition-all duration-300"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div id="progress-text" class="text-xs text-gray-500 mt-1">0%</div>
+        </div>
+      </div>
+    </div>
+    <script src="../script/env.js"></script>
+    <script src="../script/session.js"></script>
+    <script src="../script/home.js"></script>
+    <script src="../script/file.js"></script>
+  </body>
+</html>

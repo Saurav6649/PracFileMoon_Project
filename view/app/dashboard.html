@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filemoon Project</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+  </head>
+
+  <style>
+    .active {
+      background-color: rgb(243 244 246); /* gray-100 */
+      color: black;
+    }
+    .active i,
+    .active h1 {
+      color: black;
+    }
+    .menu-item i,
+    .menu-item h1 {
+      color: rgb(75 85 99); /* text-gray-600 */
+    }
+  </style>
+  <body>
+    <div class="h-screen bg-gray-200">
+      <aside
+        id="sidenav"
+        class="bg-white fixed top-0 left-0 h-full overflow-hidden"
+        style="width: 280px; transition: 0.3s"
+      >
+        <!-- show images and user detail here -->
+        <div
+          class="w-full h-[100px]"
+          style="
+            background-image: url('https://www.codingott.com/_next/image?url=%2Fimages%2Fobject-2.jpg&w=640&q=75');
+            background-size: cover;
+            background-position: center;
+          "
+        ></div>
+        <div class="flex items-center gap-5">
+          <div
+            class="w-[80px] h-[80px] bg-red-500 rounded-full overflow-hidden bg-black"
+          >
+            <img
+              id="pic"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkt4rJywyGliiiO-Osjocei0gqEfWV7AgQ0g&s"
+              onclick="UploadImage()"
+              class="w-full h-full object-cover"
+              style="background-size: cover; background-position: center"
+            />
+          </div>
+          <div>
+            <h1 class="text-semibold text-xl" id="fullname">UserName</h1>
+            <p class="text-sm font-medium text-gray-500" id="email">Email</p>
+          </div>
+        </div>
+
+        <!-- Sidenav content  -->
+
+        <div class="px-4 mt-10 space-y-4" id="sidebarMenu">
+          <div>
+            <p class="text-sm font-regular text-gray-500">General</p>
+          </div>
+
+          <a href="dashboard" class="block">
+            <div
+              class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+            >
+              <i class="ri-dashboard-3-line text-lg"></i>
+              <h1 class="font-medium">Dashboard</h1>
+            </div>
+          </a>
+
+          <a href="file" class="block">
+            <div
+              class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+            >
+              <i class="ri-dashboard-3-line text-lg"></i>
+              <h1 class="font-medium">My Files</h1>
+            </div>
+          </a>
+
+          <a href="history" class="block">
+            <div
+              class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+            >
+              <i class="ri-dashboard-3-line text-lg"></i>
+              <h1 class="font-medium">History</h1>
+            </div>
+          </a>
+
+          <button
+            onclick="logout()"
+            class="menu-item flex items-center gap-2 w-full px-8 py-2 rounded-full cursor-pointer hover:bg-gray-100"
+          >
+            <i class="ri-dashboard-3-line text-lg"></i>
+            <h1 class="font-medium">Logout</h1>
+          </button>
+        </div>
+      </aside>
+      <section id="nav" style="margin-left: 280px; transition: 0.3s">
+        <!-- nav bar code here -->
+        <nav
+          class="px-3 py-5 flex items-center justify-between bg-white shadow-lg"
+        >
+          <div class="flex gap-3">
+            <i class="ri-contrast-2-line text-2xl text-purple-700"></i>
+            <h1 class="text-xl font-medium text-gray-900">Filemoon</h1>
+          </div>
+          <div class="flex items-center gap-5">
+            <button
+              onclick="logout()"
+              class="px-3 py-2 bg-gray-50 hover:border rounded-lg cursor-pointer hover:border-gray-300 hover:bg-gray-100"
+            >
+              <i class="ri-logout-circle-r-line"></i>
+            </button>
+            <button
+              onclick="toggleSlider()"
+              class="px-3 py-2 bg-gray-50 hover:border rounded-lg cursor-pointer hover:border-gray-300 hover:bg-gray-100"
+            >
+              <i class="ri-menu-2-line"></i>
+            </button>
+          </div>
+        </nav>
+
+        <!-- hole dashboard content here -->
+        <div class="p-6">
+          <div
+            class="grid gap-6 w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 space-y-4"
+            id="DashReport"
+          >
+            <!-- Users Card -->
+            <!-- <div
+              class="bg-white rounded-xl shadow hover:shadow-lg transition p-5 flex items-center gap-4"
+            >
+              <div class="bg-green-100 text-green-600 p-4 rounded-full">
+                <i class="ri-user-line text-2xl"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-500">Total Users</p>
+                <h2 class="text-2xl font-bold">8,540</h2>
+              </div>
+            </div> -->
+
+            <!-- Revenue Card -->
+            <!-- <div
+              class="bg-white rounded-xl shadow hover:shadow-lg transition p-5 flex items-center gap-4"
+            >
+              <div class="bg-yellow-100 text-yellow-600 p-4 rounded-full">
+                <i class="ri-money-dollar-circle-line text-2xl"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-500">Revenue</p>
+                <h2 class="text-2xl font-bold">$12,450</h2>
+              </div>
+            </div> -->
+
+            <!-- Comments Card -->
+            <!-- <div
+              class="bg-white rounded-xl shadow hover:shadow-lg transition p-5 flex items-center gap-4"
+            >
+              <div class="bg-purple-100 text-purple-600 p-4 rounded-full">
+                <i class="ri-chat-3-line text-2xl"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-500">Comments</p>
+                <h2 class="text-2xl font-bold">1,230</h2>
+              </div>
+            </div> -->
+          </div>
+          <div
+            class="grid gap-6 w-full max-w-6xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <!-- Recent upload -->
+
+            <div
+              class="col-span-2 bg-white rounded-xl shadow hover:shadow-lg transition p-5 flex flex-col items-start gap-4"
+            >
+              <h2
+                class="font-semibold text-gray-900 border-b pb-4 border-gray-200 w-full"
+              >
+                Recent Uploaded
+              </h2>
+              <div class="flex flex-col space-y-5 w-full" id="RecentUpl"></div>
+            </div>
+
+            <!-- Recent shared -->
+            <div
+              class="col-span-2 bg-white rounded-xl shadow hover:shadow-lg transition p-5 flex flex-col items-start gap-4"
+            >
+              <h2
+                class="font-semibold text-gray-900 border-b pb-4 border-gray-200 w-full"
+              >
+                Recent Shared
+              </h2>
+              <div class="flex flex-col space-y-5 w-full" id="RecentHis"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="../script/env.js"></script>
+    <script src="../script/session.js"></script>
+    <script src="../script/home.js"></script>
+  </body>
+</html>
